@@ -12,26 +12,23 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
+  body{background:var(--bg);color:var(--ink);
     font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    padding:0 0 calc(74px + env(safe-area-inset-bottom));
-    max-width:520px; margin:0 auto;
-  }
+    padding:0 0 calc(74px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
   header{padding:20px 18px 10px}
   .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
   h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.02em}
   .sub{font-size:12.5px;color:var(--dim)}
-  .banner{
-    margin:12px 18px 0; padding:13px 14px; border-radius:14px;
+  .banner{margin:12px 18px 0;padding:13px 14px;border-radius:14px;font-size:13.5px;
     background:linear-gradient(135deg,rgba(255,92,114,.18),rgba(255,92,114,.06));
-    border:1px solid rgba(255,92,114,.42); font-size:13.5px;
-  }
+    border:1px solid rgba(255,92,114,.42)}
   .banner b{color:#ffd7dd}
   .banner.good{background:linear-gradient(135deg,rgba(61,220,151,.16),rgba(61,220,151,.05));border-color:rgba(61,220,151,.4)}
+  .banner.good b{color:#c9ffe6}
   main{padding:14px 18px 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-  .card h2{font-size:13px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+  .card h2{font-size:13px;margin:0 0 12px;color:var(--dim);font-weight:600}
+  .card h2 span{float:right;color:var(--dim2);font-weight:500;font-size:11.5px}
   .big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
   .big small{font-size:15px;font-weight:600;color:var(--dim);margin-left:6px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -44,8 +41,9 @@
   .row{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:0}
   .row .nm{flex:1;min-width:0;font-size:13.5px}
-  .row .nm i{display:block;font-style:normal;font-size:11px;color:var(--dim2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .row .amt{font-variant-numeric:tabular-nums;font-weight:650;font-size:13.5px}
+  .row .nm i{display:block;font-style:normal;font-size:11px;color:var(--dim2);margin-top:1px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .amt{font-variant-numeric:tabular-nums;font-weight:650;font-size:13.5px;flex:0 0 auto}
   .bar{height:7px;background:#0b1017;border-radius:4px;overflow:hidden;margin-top:5px}
   .bar i{display:block;height:100%}
   svg{display:block;width:100%;height:auto;overflow:visible}
@@ -54,11 +52,11 @@
   .why b{color:#fff}
   .pill{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
     padding:3px 8px;border-radius:999px;background:#1d2632;color:var(--dim);margin-bottom:8px}
-  nav{
-    position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;
-    display:flex;background:rgba(13,18,24,.96);backdrop-filter:blur(12px);
-    border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));
-  }
+  .tag{display:inline-block;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 6px;border-radius:5px;background:#1d2632;color:var(--dim2);margin-right:6px;vertical-align:1px}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;display:flex;
+    background:rgba(13,18,24,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
   nav button{flex:1;background:0;border:0;color:var(--dim2);font:inherit;font-size:10.5px;
     padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
   nav button.on{color:var(--acc)}
@@ -80,60 +78,57 @@
 <main>
   <section id="t-runway" class="on"></section>
   <section id="t-where"></section>
-  <section id="t-sessions"></section>
-  <section id="t-trends"></section>
+  <section id="t-key"></section>
+  <section id="t-threads"></section>
   <section id="t-why"></section>
 </main>
 
 <nav>
   <button data-t="runway" class="on"><span class="ic">⛽</span>Runway</button>
-  <button data-t="where"><span class="ic">🍩</span>Where</button>
-  <button data-t="sessions"><span class="ic">☰</span>Items</button>
-  <button data-t="trends"><span class="ic">📈</span>Trend</button>
+  <button data-t="where"><span class="ic">◔</span>Where</button>
+  <button data-t="key"><span class="ic">🔑</span>Key</button>
+  <button data-t="threads"><span class="ic">☰</span>Threads</button>
   <button data-t="why"><span class="ic">💡</span>Why</button>
 </nav>
 
-<script id="data" type="application/json">{"built": "2026-12-24T11:14:06", "headline": {"total_credits": 30, "total_usage": 19.888772689, "credits_left": 10.1112, "key_limit": null, "key_spend": null, "key_remaining": null, "usage_daily": 0.6972, "usage_weekly": 7.7678, "usage_monthly": 19.8888, "rate": 1.1097, "avg_day": null, "runway_credits": 9.1, "runway_key": null}, "series": [{"date": "2026-12-24", "total": 19.888772689, "day": null}], "logdays": {"2026-12-23": 1.4135, "2026-12-24": 0.3633}, "by_kind": {"Conversation \u2014 the work itself": 12.474122526904003, "Self-improvement \u2014 skill writing": 3.391073043904, "Cache warming": 0.7193652342639998, "Approvals": 0.030192255599999995, "Compression": 0.015976288, "Titles": 0.0021546247319999996, "Suggestions": 0.0005482460000000001}, "by_area": {"Chat \u2014 other": 7.925974872376001, "Chat \u2014 General": 3.1482149938399986, "Chat \u2014 Projects": 2.8352781771999993, "Chat \u2014 Guild agent": 0.9018759239999997, "Scheduled job": 0.856377696872, "Chat \u2014 Research": 0.7117802846160005, "Chat \u2014 Coaching": 0.19591595079999993, "Chat \u2014 Vault": 0.05801431970000001}, "by_model": {"deepseek/deepseek-v4.1-flash": 16.633432219403993, "nous/welcome": 0}, "rows": [{"session": "closed - General", "area": "Chat \u2014 General", "kind": "Conversation \u2014 the work itself", "cost": 2.1743, "calls": 727, "cache_read": 152682434}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Conversation \u2014 the work itself", "cost": 1.905, "calls": 638, "cache_read": 108817408}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 1.6432, "calls": 467, "cache_read": 94899968}, {"session": "closed - General", "area": "Chat \u2014 General", "kind": "Self-improvement \u2014 skill writing", "cost": 0.7765, "calls": 192, "cache_read": 46867917}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Self-improvement \u2014 skill writing", "cost": 0.6499, "calls": 172, "cache_read": 38338304}, {"session": "closed - Will's Christmas party", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.6038, "calls": 152, "cache_read": 25608960}, {"session": "Whitestreet guild secretary agent", "area": "Chat \u2014 Guild agent", "kind": "Conversation \u2014 the work itself", "cost": 0.5853, "calls": 175, "cache_read": 26944533}, {"session": "Research", "area": "Chat \u2014 Research", "kind": "Conversation \u2014 the work itself", "cost": 0.5483, "calls": 204, "cache_read": 35762304}, {"session": "Saturdays in the Fall", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.4895, "calls": 198, "cache_read": 28755200}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.4298, "calls": 92, "cache_read": 23633280}, {"session": "Whitestreet guild secretary agent", "area": "Chat \u2014 Guild agent", "kind": "Self-improvement \u2014 skill writing", "cost": 0.293, "calls": 69, "cache_read": 13324498}, {"session": "ESPN fantasy hockey manager", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2869, "calls": 255, "cache_read": 37856000}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Cache warming", "cost": 0.279, "calls": 39, "cache_read": 6417920}, {"session": "closed - Brain dump triage", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2436, "calls": 87, "cache_read": 9518720}, {"session": "closed - GF broccoli cheddar soup", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2127, "calls": 63, "cache_read": 7529472}, {"session": "Audit 6 project notes frontmatter", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2059, "calls": 103, "cache_read": 14997782}, {"session": "closed - Victoria 5 ID dispatcher", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1677, "calls": 56, "cache_read": 5691136}, {"session": "Coaching - Chase", "area": "Chat \u2014 Coaching", "kind": "Conversation \u2014 the work itself", "cost": 0.1613, "calls": 60, "cache_read": 5806464}, {"session": "Research", "area": "Chat \u2014 Research", "kind": "Self-improvement \u2014 skill writing", "cost": 0.1448, "calls": 43, "cache_read": 9109632}, {"session": "closed - Will's Christmas party", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.139, "calls": 25, "cache_read": 5521408}, {"session": "Chase - Christmas Day invite", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1361, "calls": 53, "cache_read": 7097216}, {"session": "closed - Apple Watch Ultra mic", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1296, "calls": 106, "cache_read": 11517952}, {"session": "Discover assistant capabilities", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1247, "calls": 58, "cache_read": 4124352}, {"session": "Saturdays in the Fall", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.1246, "calls": 32, "cache_read": 5955328}, {"session": "closed - Ting eSIM / Dylan's phone", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1211, "calls": 82, "cache_read": 12143888}, {"session": "Automate financial management", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1154, "calls": 40, "cache_read": 4627840}, {"session": "closed - Laptop docking station", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1143, "calls": 79, "cache_read": 12557568}, {"session": "closed - Used Peloton shoes", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1103, "calls": 54, "cache_read": 6092800}, {"session": "iPhone 16 Pro accessories", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1001, "calls": 67, "cache_read": 6404224}, {"session": "How voice feature works", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0926, "calls": 83, "cache_read": 6675072}, {"session": "Work - Copilot workflow", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0864, "calls": 48, "cache_read": 3076304}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Cache warming", "cost": 0.0844, "calls": 31, "cache_read": 6763008}, {"session": "closed - General", "area": "Chat \u2014 General", "kind": "Cache warming", "cost": 0.0822, "calls": 29, "cache_read": 6171648}, {"session": "Walnut Creek 2027 Summer Pass", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0814, "calls": 78, "cache_read": 8487424}, {"session": "Extract AI use case framework from video", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0807, "calls": 48, "cache_read": 3714048}, {"session": "closed - FamZoo renewal", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0792, "calls": 44, "cache_read": 5506560}, {"session": "Plan general Tso's chicken and dinner recipes", "area": "Chat \u2014 General", "kind": "Conversation \u2014 the work itself", "cost": 0.0768, "calls": 36, "cache_read": 3893504}, {"session": "Walnut Creek 2027 Summer Pass", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.0697, "calls": 25, "cache_read": 3254268}, {"session": "Discover assistant capabilities", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.0658, "calls": 22, "cache_read": 2455616}, {"session": "Hot tub filter restock", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0629, "calls": 46, "cache_read": 3287808}], "hermes_total": 16.6334, "gap": 3.2553}</script>
+<script id="data" type="application/json">{"built": "2026-12-24T12:36:52", "headline": {"total_credits": 30, "total_usage": 20.115641187, "credits_left": 9.8844, "key_limit": null, "key_spend": null, "key_remaining": null, "usage_daily": 0.924, "usage_weekly": 7.9946, "usage_monthly": 20.1156, "rate": 1.1421, "runway_credits": 8.7}, "series": [{"date": "2026-12-24", "total": 20.115641187, "day": null}], "logdays": {"2026-12-23": 19.3945, "2026-12-24": 4.5717}, "profiles": [{"key": "main", "label": "Bills Mafia \u2014 main agent", "ok": true, "total": 16.8218, "calls": 7350, "tokens": {"input": 43955204, "output": 8929201, "cache_read": 953095227, "reasoning": 6016215}, "by_kind": {"Conversation \u2014 the work itself": 12.580503834904002, "Titles": 0.0021546247319999996, "Self-improvement \u2014 skill writing": 3.469694043904, "Cache warming": 0.7221346602639998, "Approvals": 0.0307580056, "Suggestions": 0.0005482460000000001, "Compression": 0.015976288}, "by_area": {"Chat \u2014 other": 8.069011814376, "Chat \u2014 Vault": 0.05801431970000001, "Chat \u2014 General": 3.1482149938399986, "Scheduled job": 0.856377696872, "Chat \u2014 Research": 0.7570808266160005, "Chat \u2014 Projects": 2.8352781771999993, "Chat \u2014 Coaching": 0.19591595079999993, "Chat \u2014 Guild agent": 0.9018759239999997}, "by_model": {"nous/welcome": 0, "deepseek/deepseek-v4.1-flash": 16.821769703403987}, "threads": [{"title": "closed - General", "source": "telegram", "cost": 3.0521, "calls": 994, "cache_read": 205723279, "input": 8950854, "output": 1448616}, {"title": "closed - Projects", "source": "telegram", "cost": 2.8353, "calls": 884, "cache_read": 153576192, "input": 7407051, "output": 1233806}, {"title": "Christmas and Gifts 2026", "source": "telegram", "cost": 2.1587, "calls": 620, "cache_read": 125297792, "input": 3385325, "output": 1017518}, {"title": "Whitestreet guild secretary agent", "source": "telegram", "cost": 0.9019, "calls": 261, "cache_read": 41559783, "input": 698643, "output": 247641}, {"title": "closed - Will's Christmas party", "source": "telegram", "cost": 0.7848, "calls": 195, "cache_read": 33722624, "input": 1773663, "output": 249191}, {"title": "Research", "source": "telegram", "cost": 0.7571, "calls": 310, "cache_read": 51482880, "input": 1513777, "output": 579977}, {"title": "Saturdays in the Fall", "source": "telegram", "cost": 0.6445, "calls": 299, "cache_read": 39135488, "input": 1615108, "output": 379032}, {"title": "ESPN fantasy hockey manager", "source": "telegram", "cost": 0.3494, "calls": 424, "cache_read": 43549888, "input": 770798, "output": 274801}, {"title": "closed - Brain dump triage", "source": "telegram", "cost": 0.2957, "calls": 104, "cache_read": 11642368, "input": 690554, "output": 107445}, {"title": "Work - Copilot workflow", "source": "telegram", "cost": 0.2672, "calls": 95, "cache_read": 9527296, "input": 1237919, "output": 145062}, {"title": "Audit 6 project notes frontmatter", "source": "local", "cost": 0.2468, "calls": 130, "cache_read": 18684806, "input": 920016, "output": 190672}, {"title": "closed - Victoria 5 ID dispatcher", "source": "telegram", "cost": 0.2389, "calls": 78, "cache_read": 8440576, "input": 514331, "output": 127600}, {"title": "closed - GF broccoli cheddar soup", "source": "telegram", "cost": 0.2331, "calls": 70, "cache_read": 8436096, "input": 479923, "output": 119321}, {"title": "Discover assistant capabilities", "source": "telegram", "cost": 0.2239, "calls": 92, "cache_read": 6902400, "input": 629767, "output": 99066}, {"title": "Coaching - Chase", "source": "telegram", "cost": 0.1959, "calls": 83, "cache_read": 7406592, "input": 366521, "output": 93479}, {"title": "closed - Apple Watch Ultra mic", "source": "telegram", "cost": 0.1849, "calls": 155, "cache_read": 16778624, "input": 668213, "output": 134193}, {"title": "Chase - Christmas Day invite", "source": "telegram", "cost": 0.1652, "calls": 74, "cache_read": 9557888, "input": 576000, "output": 120686}, {"title": "Walnut Creek 2027 Summer Pass", "source": "local", "cost": 0.1525, "calls": 110, "cache_read": 12261392, "input": 545287, "output": 120110}, {"title": "closed - Ting eSIM / Dylan's phone", "source": "telegram", "cost": 0.1484, "calls": 106, "cache_read": 14572304, "input": 478444, "output": 96758}, {"title": "closed - Used Peloton shoes", "source": "telegram", "cost": 0.1469, "calls": 82, "cache_read": 8590976, "input": 545165, "output": 99675}, {"title": "iPhone 16 Pro accessories", "source": "telegram", "cost": 0.1466, "calls": 92, "cache_read": 7394432, "input": 568686, "output": 98106}, {"title": "closed - Laptop docking station", "source": "telegram", "cost": 0.1446, "calls": 114, "cache_read": 15304960, "input": 361816, "output": 113480}, {"title": "Automate financial management", "source": "telegram", "cost": 0.1408, "calls": 53, "cache_read": 5665664, "input": 179872, "output": 62064}, {"title": "Extract AI use case framework from video", "source": "telegram", "cost": 0.0999, "calls": 61, "cache_read": 5076736, "input": 346567, "output": 75690}, {"title": "How voice feature works", "source": "local", "cost": 0.0997, "calls": 99, "cache_read": 6745216, "input": 309631, "output": 96629}, {"title": "Plan general Tso's chicken and dinner recipes", "source": "telegram", "cost": 0.0961, "calls": 48, "cache_read": 5725952, "input": 265923, "output": 84849}, {"title": "closed - FamZoo renewal", "source": "telegram", "cost": 0.0943, "calls": 59, "cache_read": 6793728, "input": 262495, "output": 69130}, {"title": "Create 2027 bingo card thread via API", "source": "telegram", "cost": 0.0796, "calls": 52, "cache_read": 3241088, "input": 235638, "output": 72065}, {"title": "closed - Dueling Banjos video", "source": "telegram", "cost": 0.0794, "calls": 85, "cache_read": 3203968, "input": 80295, "output": 36812}, {"title": "closed - Work second brain", "source": "telegram", "cost": 0.0764, "calls": 39, "cache_read": 2959872, "input": 136870, "output": 33826}, {"title": "Investigate morning token usage and context bloat", "source": "local", "cost": 0.0722, "calls": 55, "cache_read": 3594176, "input": 248069, "output": 55573}, {"title": "Hot tub filter restock", "source": "telegram", "cost": 0.0697, "calls": 65, "cache_read": 4092544, "input": 231314, "output": 53360}, {"title": "closed - Sprinkle subscription", "source": "telegram", "cost": 0.0681, "calls": 49, "cache_read": 4643072, "input": 289730, "output": 46301}, {"title": "Check last yogurt-making date and freshness", "source": "telegram", "cost": 0.0603, "calls": 43, "cache_read": 3295310, "input": 179892, "output": 51448}, {"title": "closed - TiviMate backup restore", "source": "telegram", "cost": 0.0595, "calls": 51, "cache_read": 1703040, "input": 300797, "output": 28825}, {"title": "Export Gemini homebrew thread to Obsidian", "source": "telegram", "cost": 0.0571, "calls": 42, "cache_read": 3439504, "input": 130160, "output": 56471}, {"title": "Sign in to Saturdays in Fall", "source": "local", "cost": 0.0554, "calls": 31, "cache_read": 1478130, "input": 188994, "output": 39549}, {"title": "Connect Hermes to Home Assistant via MCP", "source": "local", "cost": 0.0459, "calls": 31, "cache_read": 1845760, "input": 184780, "output": 40176}, {"title": "Weekly vault sweep (Sunday System Check) \u00b7 Dec 20 06:03", "source": "cron", "cost": 0.0441, "calls": 24, "cache_read": 1595096, "input": 113492, "output": 20247}, {"title": "Back up local AI context to Google Drive", "source": "local", "cost": 0.0419, "calls": 35, "cache_read": 1978434, "input": 204733, "output": 26129}, {"title": "SIF final-week line watch \u00b7 Dec 14 08:04", "source": "cron", "cost": 0.0369, "calls": 23, "cache_read": 907558, "input": 83637, "output": 34130}, {"title": "AI Learning \u2014 weekly brief queue \u00b7 Dec 20 15:04", "source": "cron", "cost": 0.0366, "calls": 20, "cache_read": 1163776, "input": 127150, "output": 19389}, {"title": "Project Intake", "source": "telegram", "cost": 0.0362, "calls": 33, "cache_read": 1208576, "input": 185318, "output": 16485}, {"title": "Sweep brain dump", "source": "local", "cost": 0.036, "calls": 24, "cache_read": 1568000, "input": 112470, "output": 30931}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 21 05:47", "source": "cron", "cost": 0.0353, "calls": 16, "cache_read": 889856, "input": 205109, "output": 11626}, {"title": "SIF final-week line watch \u00b7 Dec 21 08:05", "source": "cron", "cost": 0.0346, "calls": 19, "cache_read": 941440, "input": 155932, "output": 21042}, {"title": "SIF final-week line watch \u00b7 Dec 23 08:04", "source": "cron", "cost": 0.0318, "calls": 27, "cache_read": 1155840, "input": 124147, "output": 22564}, {"title": "SIF final-week line watch \u00b7 Dec 24 08:04", "source": "cron", "cost": 0.0312, "calls": 32, "cache_read": 1355136, "input": 125615, "output": 20687}, {"title": "closed - Approvals", "source": "telegram", "cost": 0.0308, "calls": 22, "cache_read": 1442944, "input": 83584, "output": 35974}, {"title": "Read SOUL.md and list vault folders", "source": "local", "cost": 0.03, "calls": 30, "cache_read": 898973, "input": 130639, "output": 15182}, {"title": "SIF final-week line watch \u00b7 Dec 12 08:04", "source": "cron", "cost": 0.03, "calls": 27, "cache_read": 936123, "input": 65167, "output": 20529}, {"title": "SIF final-week line watch \u00b7 Dec 22 08:02", "source": "cron", "cost": 0.03, "calls": 19, "cache_read": 482304, "input": 160330, "output": 13897}, {"title": "Daily brain dump sweep \u00b7 Dec 23 18:01", "source": "cron", "cost": 0.0279, "calls": 17, "cache_read": 931200, "input": 123000, "output": 17041}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 15 05:47", "source": "cron", "cost": 0.0257, "calls": 10, "cache_read": 724480, "input": 115696, "output": 14259}, {"title": "Test Hermes web app on phone", "source": "local", "cost": 0.0251, "calls": 23, "cache_read": 1064448, "input": 205971, "output": 68963}, {"title": "Agent Journey \u2014 weekly promotion pass \u00b7 Dec 20 16:02", "source": "cron", "cost": 0.0238, "calls": 9, "cache_read": 507648, "input": 110025, "output": 19102}, {"title": "SIF final-week line watch \u00b7 Dec 15 08:03", "source": "cron", "cost": 0.0237, "calls": 17, "cache_read": 542406, "input": 58068, "output": 22942}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 18 05:47", "source": "cron", "cost": 0.0216, "calls": 10, "cache_read": 642048, "input": 83612, "output": 12225}, {"title": "SIF final-week line watch \u00b7 Dec 20 08:03", "source": "cron", "cost": 0.021, "calls": 19, "cache_read": 595584, "input": 66724, "output": 14464}, {"title": "SIF final-week line watch \u00b7 Dec 21 08:29", "source": "cron", "cost": 0.0207, "calls": 18, "cache_read": 592640, "input": 56522, "output": 20610}, {"title": "SIF final-week line watch \u00b7 Dec 16 08:03", "source": "cron", "cost": 0.0195, "calls": 11, "cache_read": 424448, "input": 55184, "output": 18907}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 17 05:47", "source": "cron", "cost": 0.0195, "calls": 11, "cache_read": 590848, "input": 78247, "output": 10237}, {"title": "Agent Journey \u2014 weekly promotion pass \u00b7 Dec 13 16:01", "source": "cron", "cost": 0.0194, "calls": 12, "cache_read": 577792, "input": 86480, "output": 11532}, {"title": "Confirm audio connection still working", "source": "telegram", "cost": 0.0189, "calls": 34, "cache_read": 1418112, "input": 59230, "output": 17406}, {"title": "20261223_110144_9f2cb5", "source": "subagent", "cost": 0.0189, "calls": 10, "cache_read": 511360, "input": 109999, "output": 5991}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 20 05:47", "source": "cron", "cost": 0.0186, "calls": 9, "cache_read": 527360, "input": 80681, "output": 10541}, {"title": "20261223_105829_3eb239", "source": "subagent", "cost": 0.0186, "calls": 14, "cache_read": 418176, "input": 86599, "output": 10993}, {"title": "SIF final-week line watch \u00b7 Dec 18 08:02", "source": "cron", "cost": 0.0182, "calls": 13, "cache_read": 397824, "input": 75625, "output": 15046}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 19 05:46", "source": "cron", "cost": 0.018, "calls": 8, "cache_read": 446720, "input": 76151, "output": 12873}, {"title": "Subagent: CONTEXT: #7", "source": "subagent", "cost": 0.0171, "calls": 12, "cache_read": 333056, "input": 81060, "output": 10000}, {"title": "closed - Buckeyes", "source": "telegram", "cost": 0.0167, "calls": 19, "cache_read": 493824, "input": 60930, "output": 13200}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 14 05:46", "source": "cron", "cost": 0.0164, "calls": 9, "cache_read": 462224, "input": 72986, "output": 9157}, {"title": "Read SOUL.md and list vault folders #2", "source": "local", "cost": 0.0157, "calls": 19, "cache_read": 392000, "input": 41120, "output": 13693}, {"title": "SIF payout check (one-off) \u00b7 Dec 12 17:01", "source": "cron", "cost": 0.0155, "calls": 7, "cache_read": 232448, "input": 65348, "output": 5052}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 16 05:46", "source": "cron", "cost": 0.0147, "calls": 8, "cache_read": 336896, "input": 59179, "output": 11743}, {"title": "SIF payout check - Week 4 + Week 14 (Friday) \u00b7 Dec 18 17:01", "source": "cron", "cost": 0.0134, "calls": 8, "cache_read": 334592, "input": 104963, "output": 4505}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 24 05:47", "source": "cron", "cost": 0.0133, "calls": 6, "cache_read": 266240, "input": 67114, "output": 6918}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 22 05:47", "source": "cron", "cost": 0.0132, "calls": 9, "cache_read": 324736, "input": 59097, "output": 8222}, {"title": "SIF final-week line watch \u00b7 Dec 19 08:01", "source": "cron", "cost": 0.0128, "calls": 12, "cache_read": 285312, "input": 50332, "output": 10654}, {"title": "Log into saturdays in fall site, fix credentials vault", "source": "local", "cost": 0.0123, "calls": 19, "cache_read": 318911, "input": 67993, "output": 6536}, {"title": "Reserve YMCA spin bike - Kerr Family YMCA (Sat Dec 19, 8:30a \u00b7 D", "source": "cron", "cost": 0.0119, "calls": 16, "cache_read": 328704, "input": 60123, "output": 6175}, {"title": "SIF final-week line watch \u00b7 Dec 17 08:01", "source": "cron", "cost": 0.0117, "calls": 10, "cache_read": 219264, "input": 71190, "output": 8722}, {"title": "closed - Fantasy football dashboard", "source": "telegram", "cost": 0.0114, "calls": 19, "cache_read": 1122240, "input": 77838, "output": 25227}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 12 05:46", "source": "cron", "cost": 0.0112, "calls": 7, "cache_read": 271488, "input": 54241, "output": 7496}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 23 05:47", "source": "cron", "cost": 0.0105, "calls": 16, "cache_read": 479680, "input": 40580, "output": 7273}, {"title": "Subagent: CONTEXT: #9", "source": "subagent", "cost": 0.0105, "calls": 9, "cache_read": 176384, "input": 47911, "output": 6599}, {"title": "Subagent: CONTEXT: #10", "source": "subagent", "cost": 0.0105, "calls": 10, "cache_read": 149888, "input": 39374, "output": 8585}, {"title": "Reserve YMCA cycle bike - weekly (Kerr Family, Sat 8:30am) \u00b7 Dec", "source": "cron", "cost": 0.0104, "calls": 28, "cache_read": 725120, "input": 36236, "output": 7173}, {"title": "Subagent: CONTEXT:", "source": "subagent", "cost": 0.0095, "calls": 10, "cache_read": 170624, "input": 51443, "output": 4197}, {"title": "Cycle class - Tuesday pre-check (hold or skip?) \u00b7 Dec 22 09:01", "source": "cron", "cost": 0.0089, "calls": 7, "cache_read": 214912, "input": 58291, "output": 1554}, {"title": "Subagent: CONTEXT: #3", "source": "subagent", "cost": 0.0087, "calls": 8, "cache_read": 147328, "input": 30728, "output": 7480}, {"title": "SIF final-week line watch \u00b7 Dec 13 08:03", "source": "cron", "cost": 0.0086, "calls": 16, "cache_read": 510273, "input": 53247, "output": 27422}, {"title": "Subagent: CONTEXT: #5", "source": "subagent", "cost": 0.0085, "calls": 10, "cache_read": 179456, "input": 43328, "output": 4268}, {"title": "Melissa Christmas Break reply nudge \u00b7 Dec 21 07:01", "source": "cron", "cost": 0.0083, "calls": 8, "cache_read": 229504, "input": 49890, "output": 2243}, {"title": "Subagent: CONTEXT: #6", "source": "subagent", "cost": 0.0082, "calls": 10, "cache_read": 178944, "input": 30938, "output": 6462}, {"title": "20261223_105829_3f3bf8", "source": "subagent", "cost": 0.0082, "calls": 10, "cache_read": 232576, "input": 29099, "output": 6708}, {"title": "closed - Christmas margarita", "source": "telegram", "cost": 0.0079, "calls": 8, "cache_read": 213248, "input": 45616, "output": 3756}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 11 05:46", "source": "cron", "cost": 0.0076, "calls": 7, "cache_read": 215296, "input": 44562, "output": 3627}, {"title": "closed - Bias in online buying", "source": "telegram", "cost": 0.0076, "calls": 10, "cache_read": 248256, "input": 39631, "output": 2321}, {"title": "Daily brain dump sweep \u00b7 Dec 22 18:00", "source": "cron", "cost": 0.0061, "calls": 2, "cache_read": 896, "input": 36001, "output": 2343}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 10 05:46", "source": "cron", "cost": 0.006, "calls": 7, "cache_read": 174592, "input": 35938, "output": 2568}, {"title": "Morning inbox sweep + email\u2192vault drafts \u00b7 Dec 13 05:46", "source": "cron", "cost": 0.006, "calls": 8, "cache_read": 342772, "input": 70095, "output": 11025}, {"title": "Chase Christmas text nudge (2:30pm retry) \u00b7 Dec 22 14:31", "source": "cron", "cost": 0.0059, "calls": 4, "cache_read": 32768, "input": 35343, "output": 2069}, {"title": "ESPN Fantasy Hockey daily check \u00b7 Dec 24 05:46", "source": "cron", "cost": 0.0059, "calls": 4, "cache_read": 62848, "input": 24663, "output": 4279}, {"title": "YMCA login test run \u2014 reminder \u00b7 Dec 13 17:32", "source": "cron", "cost": 0.0056, "calls": 9, "cache_read": 163328, "input": 23995, "output": 3674}, {"title": "20261223_110142_a235ea", "source": "subagent", "cost": 0.0056, "calls": 6, "cache_read": 79616, "input": 23866, "output": 3982}, {"title": "Subagent: CONTEXT: #4", "source": "subagent", "cost": 0.0055, "calls": 8, "cache_read": 139648, "input": 21168, "output": 4179}, {"title": "Weekly vault sweep (Sunday System Check) \u00b7 Dec 13 06:01", "source": "cron", "cost": 0.0051, "calls": 4, "cache_read": 98887, "input": 50627, "output": 12531}, {"title": "Dylan clonidine \u2014 did you pick it up? (Mon 4pm) \u00b7 Dec 14 16:00", "source": "cron", "cost": 0.0049, "calls": 8, "cache_read": 181632, "input": 17382, "output": 1508}, {"title": "Dylan clonidine \u2014 check-in (Mon 9am/11am/1pm) \u00b7 Dec 14 09:00", "source": "cron", "cost": 0.0046, "calls": 7, "cache_read": 131584, "input": 26339, "output": 1896}, {"title": "Chase dinner text draft (Mon 7am) \u00b7 Dec 14 07:00", "source": "cron", "cost": 0.0039, "calls": 4, "cache_read": 79360, "input": 35707, "output": 1354}, {"title": "Dylan clonidine \u2014 ready-for-pickup check (Mon 1pm) \u00b7 Dec 14 13:0", "source": "cron", "cost": 0.0038, "calls": 7, "cache_read": 142976, "input": 12694, "output": 1159}, {"title": "20261223_110145_560aa7", "source": "subagent", "cost": 0.0038, "calls": 9, "cache_read": 114304, "input": 13592, "output": 2979}, {"title": "Work \u2014 Copilot ball tracker nudge \u00b7 Dec 24 07:01", "source": "cron", "cost": 0.0038, "calls": 2, "cache_read": 54272, "input": 26411, "output": 400}, {"title": "closed - Image descriptions", "source": "telegram", "cost": 0.0035, "calls": 6, "cache_read": 72704, "input": 19411, "output": 1448}, {"title": "Subagent: CONTEXT: #13", "source": "subagent", "cost": 0.0032, "calls": 5, "cache_read": 60800, "input": 15115, "output": 1898}, {"title": "IPTV provider follow-up \u00b7 Dec 15 18:00", "source": "cron", "cost": 0.0029, "calls": 3, "cache_read": 16, "input": 47463, "output": 1121}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 08:01", "source": "cron", "cost": 0.0025, "calls": 4, "cache_read": 46592, "input": 16365, "output": 437}, {"title": "Chase dinner nudge (today 5:30pm) \u00b7 Dec 13 17:30", "source": "cron", "cost": 0.0022, "calls": 1, "cache_read": 0, "input": 14889, "output": 249}, {"title": "Dylan clonidine \u2014 check-in (Mon 9am/11am/1pm) \u00b7 Dec 14 11:00", "source": "cron", "cost": 0.002, "calls": 5, "cache_read": 80256, "input": 3347, "output": 873}, {"title": "Melissa email \u2014 review reminder (persistent until sent) \u00b7 Dec 14", "source": "cron", "cost": 0.002, "calls": 4, "cache_read": 47616, "input": 18008, "output": 490}, {"title": "Check MCP servers and Obsidian status", "source": "local", "cost": 0.0019, "calls": 5, "cache_read": 40192, "input": 16092, "output": 721}, {"title": "Subagent: CONTEXT: #12", "source": "subagent", "cost": 0.0017, "calls": 3, "cache_read": 24320, "input": 10634, "output": 473}, {"title": "Melissa email \u2014 review reminder (persistent until sent) \u00b7 Dec 14", "source": "cron", "cost": 0.0014, "calls": 4, "cache_read": 61184, "input": 3838, "output": 298}, {"title": "Chase Christmas text nudge \u00b7 Dec 22 09:01", "source": "cron", "cost": 0.0012, "calls": 3, "cache_read": 47360, "input": 2152, "output": 1463}, {"title": "Subagent: CONTEXT: #2", "source": "subagent", "cost": 0.0011, "calls": 4, "cache_read": 45184, "input": 3546, "output": 897}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 09:01", "source": "cron", "cost": 0.0009, "calls": 4, "cache_read": 59392, "input": 3790, "output": 538}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 10:01", "source": "cron", "cost": 0.0009, "calls": 4, "cache_read": 59392, "input": 3619, "output": 470}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 10:31", "source": "cron", "cost": 0.0009, "calls": 3, "cache_read": 43520, "input": 3694, "output": 599}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 08:31", "source": "cron", "cost": 0.0008, "calls": 3, "cache_read": 43264, "input": 3287, "output": 476}, {"title": "NAG: Chris Malone overview slide \u00b7 Dec 21 09:31", "source": "cron", "cost": 0.0007, "calls": 3, "cache_read": 43264, "input": 3136, "output": 389}, {"title": "Subagent: CONTEXT: #8", "source": "subagent", "cost": 0.0006, "calls": 3, "cache_read": 33024, "input": 1873, "output": 482}, {"title": "Subagent: CONTEXT: #11", "source": "subagent", "cost": 0.0006, "calls": 3, "cache_read": 32384, "input": 2271, "output": 415}, {"title": "Lawn Pass 2027 \u2014 Telegram reminder \u00b7 Dec 11 09:55", "source": "cron", "cost": 0.0003, "calls": 1, "cache_read": 13824, "input": 404, "output": 374}]}, {"key": "guild", "label": "Guild secretary", "ok": true, "total": 0.0754, "calls": 69, "tokens": {"input": 245512, "output": 35974, "cache_read": 2996736, "reasoning": 13993}, "by_kind": {"Conversation \u2014 the work itself": 0.059609051999999996, "Self-improvement \u2014 skill writing": 0.013791392000000001, "Approvals": 4.7440000000000007e-05, "Cache warming": 0.0016424179999999999, "Titles": 4.388e-05, "Suggestions": 0.000301062}, "by_area": {"Guild secretary": 0.07543524400000001}, "by_model": {"deepseek/deepseek-v4.1-flash": 0.07543524400000001}, "threads": [{"title": "Bot Chat", "source": "local", "cost": 0.0516, "calls": 41, "cache_read": 1850752, "input": 133190, "output": 24148}, {"title": "Set up Telegram with brewer's guild bot", "source": "local", "cost": 0.0239, "calls": 28, "cache_read": 1145984, "input": 112322, "output": 11826}]}], "accounted": 16.8972, "unattributed": 3.2184, "by_kind": {"Conversation \u2014 the work itself": 12.640112886904003, "Self-improvement \u2014 skill writing": 3.483485435904, "Cache warming": 0.7237770782639997, "Approvals": 0.0308054456, "Compression": 0.015976288, "Titles": 0.0021985047319999997, "Suggestions": 0.000849308}, "by_area": {"Chat \u2014 other": 8.069011814376, "Chat \u2014 General": 3.1482149938399986, "Chat \u2014 Projects": 2.8352781771999993, "Chat \u2014 Guild agent": 0.9018759239999997, "Scheduled job": 0.856377696872, "Chat \u2014 Research": 0.7570808266160005, "Chat \u2014 Coaching": 0.19591595079999993, "Guild secretary": 0.07543524400000001, "Chat \u2014 Vault": 0.05801431970000001}, "by_model": {"deepseek/deepseek-v4.1-flash": 16.89720494740399, "nous/welcome": 0}}</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const H = D.headline;
 const $ = (s)=>document.querySelector(s);
 const money = (n,dp)=> (n===null||n===undefined) ? '—' : '$'+Number(n).toFixed(dp===undefined?2:dp);
 const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
 $('#built').textContent = 'Built ' + D.built.replace('T',' ').slice(0,16);
 
-/* ---------- warning banner: the limit is the urgent thing ---------- */
+/* banner */
 (function(){
-  const kr = H.key_remaining, lim = H.key_limit, cl = H.credits_left, rw = H.runway_credits, rate = H.rate;
+  const kr=H.key_remaining, lim=H.key_limit, cl=H.credits_left, rw=H.runway_credits, rate=H.rate;
   let cls='', msg='';
   if (kr !== null && kr !== undefined && kr <= 2) {
-    msg = '<b>Key limit nearly spent.</b> '+money(kr,2)+' left on the '+money(lim,0)+' cap. Model calls stop at zero — raise it at openrouter.ai → Settings → Keys.';
+    msg='<b>Key limit nearly spent.</b> '+money(kr,2)+' left on the '+money(lim,0)+' cap. Model calls stop at zero — raise it at openrouter.ai → Settings → Keys.';
   } else if (rw !== null && rw !== undefined && rw < 14) {
     cls = rw < 7 ? '' : 'good';
-    msg = '<b>Runway: about '+rw+' days.</b> '+money(cl)+' of credit left, burning about '+money(rate,2)+'/day. Top up at openrouter.ai → Credits.';
+    msg='<b>Runway: about '+rw+' days.</b> '+money(cl)+' of credit left, burning about '+money(rate,2)+'/day. Top up at openrouter.ai → Credits.';
   } else if (rw !== null && rw !== undefined) {
-    cls = 'good';
-    msg = '<b>Healthy.</b> About '+rw+' days of runway — '+money(cl)+' of credit at about '+money(rate,2)+'/day.';
+    cls='good';
+    msg='<b>Healthy.</b> About '+rw+' days of runway — '+money(cl)+' of credit at about '+money(rate,2)+'/day.';
   } else {
-    cls = 'good';
-    msg = '<b>'+money(cl)+' of credit left.</b> Burn rate needs another day of data before runway can be projected.';
+    cls='good';
+    msg='<b>'+money(cl)+' of credit left.</b> Burn rate needs another day of data.';
   }
-  $('#banner').innerHTML = '<div class="banner '+cls+'">'+msg+'</div>';
+  $('#banner').innerHTML='<div class="banner '+cls+'">'+msg+'</div>';
 })();
 
-/* ---------- Runway ---------- */
+/* Runway */
 (function(){
   const cl=H.credits_left, rw=H.runway_credits, rate=H.rate, kr=H.key_remaining, lim=H.key_limit;
-  const pct = (H.total_credits && cl!==null) ? Math.max(0,Math.min(100,(1-cl/H.total_credits)*100)) : 0;
-  const col = (rw===null||rw===undefined) ? 'var(--acc)' : rw<7 ? 'var(--bad)' : rw<14 ? 'var(--warn)' : 'var(--good)';
+  const pct=(H.total_credits&&cl!==null)?Math.max(0,Math.min(100,(1-cl/H.total_credits)*100)):0;
+  const col=(rw===null||rw===undefined)?'var(--acc)':rw<7?'var(--bad)':rw<14?'var(--warn)':'var(--good)';
   let h='';
-  h+='<div class="card">';
-  h+='<h2>Runway at the current burn</h2>';
+  h+='<div class="card"><h2>Runway at the current burn</h2>';
   h+='<div class="big" style="color:'+col+'">'+((rw!==null&&rw!==undefined)?rw+'<small>days</small>':'—')+'</div>';
   h+='<div class="track"><div class="fill" style="width:'+pct.toFixed(1)+'%;background:'+col+'"></div></div>';
-  h+='<div class="note">'+money(cl)+' of credit left, out of '+money(H.total_credits,0)+' bought. Burning about '+money(rate,2)+'/day. The bar is the share of credit already consumed. Top up at openrouter.ai → Credits.</div>';
-  h+='</div>';
+  h+='<div class="note">'+money(cl)+' of credit left, out of '+money(H.total_credits,0)+' bought. Burning about '+money(rate,2)+'/day. Top up at openrouter.ai → Credits.</div></div>';
 
   h+='<div class="card"><h2>Measured by the provider</h2><div class="grid">';
   h+='<div class="tile"><div class="l">Today</div><div class="v">'+money(H.usage_daily)+'</div><div class="s">actual, not estimated</div></div>';
@@ -141,21 +136,21 @@ $('#built').textContent = 'Built ' + D.built.replace('T',' ').slice(0,16);
   h+='<div class="tile"><div class="l">All time</div><div class="v">'+money(H.usage_monthly)+'</div><div class="s">since the account opened</div></div>';
   h+='<div class="tile"><div class="l">Credits left</div><div class="v">'+money(cl)+'</div><div class="s">of '+money(H.total_credits,0)+' bought</div></div>';
   h+='</div>';
-  h+= (kr!==null&&kr!==undefined)
+  h+=(kr!==null&&kr!==undefined)
     ? '<div class="note">A spending cap is set on this key: '+money(kr,2)+' left of '+money(lim,0)+'. Two ceilings — the cap and the credit balance — and the lower one wins.</div>'
-    : '<div class="note">No spending cap is set on this key, so the <b>credit balance is the only limit</b>. Nothing stops the jobs at a hidden threshold.</div>';
+    : '<div class="note">No spending cap is set on this key, so the <b>credit balance is the only limit</b>.</div>';
   h+='</div>';
   $('#t-runway').innerHTML=h;
 })();
 
-/* ---------- Where ---------- */
-function bars(obj, total, colours){
+/* Where */
+function bars(obj,total,cols){
   const ks=Object.keys(obj); if(!ks.length) return '<div class="note">No data yet.</div>';
   let h=''; const mx=Math.max.apply(null,ks.map(k=>obj[k]));
   ks.forEach((k,i)=>{
-    const v=obj[k], w=mx?(v/mx*100):0, p=total?(v/total*100):0;
-    h+='<div class="row"><div class="nm">'+esc(k)+'<i>'+p.toFixed(1)+'% of the bill</i>'+
-       '<div class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+colours[i%colours.length]+'"></i></div></div>'+
+    const v=obj[k],w=mx?(v/mx*100):0,p=total?(v/total*100):0;
+    h+='<div class="row"><div class="nm">'+esc(k)+'<i>'+p.toFixed(1)+'% of what we can see</i>'+
+       '<div class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+cols[i%cols.length]+'"></i></div></div>'+
        '<div class="amt">'+money(v,4)+'</div></div>';
   });
   return h;
@@ -163,82 +158,84 @@ function bars(obj, total, colours){
 (function(){
   const c=['#5ba7ff','#ffb84d','#3ddc97','#c58cff','#ff8a5c','#66d9d9'];
   let h='';
-  h+='<div class="card"><h2>By activity</h2>'+bars(D.by_kind, D.hermes_total, c)+'</div>';
-  h+='<div class="card"><h2>By area</h2>'+bars(D.by_area, D.hermes_total, c)+'</div>';
-  h+='<div class="card"><h2>By model</h2>'+bars(D.by_model, D.hermes_total, c)+'</div>';
-  h+='<div class="card"><h2>Reconciliation</h2>'+
-     '<div class="grid">'+
-     '<div class="tile"><div class="l">Provider says</div><div class="v">'+money(H.total_usage)+'</div><div class="s">authoritative</div></div>'+
-     '<div class="tile"><div class="l">Hermes logged</div><div class="v">'+money(D.hermes_total,2)+'</div><div class="s">categorised below</div></div>'+
-     '</div><div class="note">Difference <b>'+money(D.gap,2)+'</b> — spend that happens outside this profile: the second agent\'s own database, and calls never recorded here. The provider is always right; everything else is an estimate.</div></div>';
+  h+='<div class="card"><h2>By activity <span>'+money(D.accounted)+' total</span></h2>'+bars(D.by_kind,D.accounted,c)+'</div>';
+  h+='<div class="card"><h2>By area</h2>'+bars(D.by_area,D.accounted,c)+'</div>';
+  h+='<div class="card"><h2>By model</h2>'+bars(D.by_model,D.accounted,c)+'</div>';
   $('#t-where').innerHTML=h;
 })();
 
-/* ---------- Sessions ---------- */
+/* Key */
 (function(){
-  let h='<div class="card"><h2>Where it went — top items</h2>';
-  D.rows.slice(0,25).forEach(r=>{
-    h+='<div class="row"><div class="nm">'+esc(r.area)+'<i>'+esc(r.kind)+' · '+r.calls+' calls · '+(r.cache_read/1e6).toFixed(0)+'M cached</i></div>'+
-       '<div class="amt">'+money(r.cost,4)+'</div></div>';
-  });
+  const prov=H.total_usage||0, acc=D.accounted, un=D.unattributed;
+  let h='';
+  h+='<div class="card"><h2>Everything on this key</h2>';
+  h+='<div class="big">'+money(prov)+'<small>all time</small></div>';
+  h+='<div class="note">This is the provider\'s number for the account — the ground truth. Below, everything we can attribute to it.</div>';
   h+='</div>';
-  $('#t-sessions').innerHTML=h;
+
+  h+='<div class="card"><h2>Where that money went</h2>';
+  const parts=D.profiles.map((p,i)=>({n:p.label,v:p.total,c:['#5ba7ff','#3ddc97'][i%2]}));
+  if(un>0.0001) parts.push({n:'Unattributed',v:un,c:'#ffb84d'});
+  const mx=Math.max.apply(null,parts.map(p=>p.v));
+  parts.forEach(p=>{
+    h+='<div class="row"><div class="nm">'+esc(p.n)+'<i>'+((p.v/prov)*100).toFixed(1)+'% of the key</i>'+
+       '<div class="bar"><i style="width:'+(mx?(p.v/mx*100):0).toFixed(1)+'%;background:'+p.c+'"></i></div></div>'+
+       '<div class="amt">'+money(p.v,4)+'</div></div>';
+  });
+  h+='<div class="note">Ties every profile that bills the same key back to one number. <b>Unattributed</b> is spend the provider recorded that no local record explains — retried or errored calls the provider still billed, or usage from another key on the account. It is shown as a gap, never guessed at.</div>';
+  h+='</div>';
+
+  D.profiles.forEach(p=>{
+    const tok=p.tokens;
+    h+='<div class="card"><h2>'+esc(p.label)+' <span>'+money(p.total,4)+'</span></h2><div class="grid">';
+    h+='<div class="tile"><div class="l">Calls</div><div class="v">'+(p.calls||0).toLocaleString()+'</div><div class="s">API requests</div></div>';
+    h+='<div class="tile"><div class="l">Threads</div><div class="v">'+p.threads.length+'</div><div class="s">with recorded spend</div></div>';
+    h+='<div class="tile"><div class="l">Fresh input</div><div class="v">'+(tok.input/1e6).toFixed(1)+'M</div><div class="s">tokens</div></div>';
+    h+='<div class="tile"><div class="l">Cached reads</div><div class="v">'+(tok.cache_read/1e6).toFixed(0)+'M</div><div class="s">tokens at 1/65th price</div></div>';
+    h+='<div class="tile"><div class="l">Output</div><div class="v">'+(tok.output/1e6).toFixed(2)+'M</div><div class="s">tokens</div></div>';
+    h+='<div class="tile"><div class="l">Reasoning</div><div class="v">'+(tok.reasoning/1e6).toFixed(2)+'M</div><div class="s">billed as output</div></div>';
+    h+='</div></div>';
+  });
+  $('#t-key').innerHTML=h;
 })();
 
-/* ---------- Trends ---------- */
+/* Threads */
 (function(){
   let h='';
-  // (a) real daily deltas from snapshots
-  const pts=D.series.filter(s=>s.day!==null&&s.day!==undefined);
-  h+='<div class="card"><h2>Daily spend — measured</h2>';
-  if(pts.length<2){
-    h+='<div class="note">Building. A day is only measurable by comparing the provider\'s real total against yesterday\'s saved snapshot, so the first honest daily point arrives tomorrow. This series never guesses.</div>';
-  } else {
-    const w=460,ht=110,mx=Math.max.apply(null,pts.map(p=>p.day));
-    let pl='',cir='';
-    pts.forEach((p,i)=>{
-      const x=pts.length>1?(i/(pts.length-1))*w:0, y=ht-(p.day/mx)*(ht-14)-7;
-      pl+=(i?' ':'')+x.toFixed(1)+','+y.toFixed(1);
-      cir+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#5ba7ff"/>';
+  D.profiles.forEach(p=>{
+    if(!p.threads.length) return;
+    h+='<div class="card"><h2>'+esc(p.label)+' — ranked by cost <span>'+p.threads.length+' threads</span></h2>';
+    const mx=p.threads[0].cost;
+    p.threads.slice(0,30).forEach(t=>{
+      const tag = t.source==='cron' ? 'job' : t.source==='telegram' ? 'chat' : esc(t.source);
+      h+='<div class="row"><div class="nm"><span class="tag">'+tag+'</span>'+esc(t.title)+
+         '<i>'+t.calls+' calls · fresh '+(t.input/1000).toFixed(0)+'k · out '+(t.output/1000).toFixed(1)+'k · cached '+(t.cache_read/1e6).toFixed(0)+'M</i>'+
+         '<div class="bar"><i style="width:'+(mx?(t.cost/mx*100):0).toFixed(1)+'%;background:#5ba7ff"></i></div></div>'+
+         '<div class="amt">'+money(t.cost,4)+'</div></div>';
     });
-    h+='<svg viewBox="0 0 '+w+' '+(ht+18)+'"><polyline points="'+pl+'" fill="none" stroke="#5ba7ff" stroke-width="2.5" stroke-linejoin="round"/>'+cir+'</svg>';
-    h+='<div class="note">Peak '+money(mx,3)+'/day · '+pts.length+' days measured</div>';
-  }
-  h+='</div>';
-
-  // (b) recent days from the log window
-  const lk=Object.keys(D.logdays||{});
-  h+='<div class="card"><h2>Recent days — log window</h2>';
-  if(!lk.length){ h+='<div class="note">No log window available.</div>'; }
-  else {
-    const mx=Math.max.apply(null,lk.map(k=>D.logdays[k]));
-    lk.forEach(k=>{
-      const v=D.logdays[k],w=mx?(v/mx*100):0;
-      h+='<div class="row"><div class="nm">'+k+'<div class="bar"><i style="width:'+w.toFixed(1)+'%;background:#ffb84d"></i></div></div>'+
-         '<div class="amt">'+money(v,3)+'</div></div>';
-    });
-    h+='<div class="note">Approximate. The log rotates, so older days fall off, and this counts main-loop calls only — auxiliary work is missing, which is why it reads lower than the real bill.</div>';
-  }
-  h+='</div>';
-  $('#t-trends').innerHTML=h;
+    if(p.threads.length>30) h+='<div class="note">'+(p.threads.length-30)+' more, smaller.</div>';
+    h+='<div class="note">This is the answer to “which threads cost the most”. A long-running chat that stays warm is cheap per turn; a scheduled job starts a <b>cold</b> session every run and pays full price to re-read its context — which is why a handful of jobs can outspend hundreds of chat turns.</div></div>';
+  });
+  $('#t-threads').innerHTML=h;
 })();
 
-/* ---------- Why ---------- */
+/* Why */
 (function(){
   $('#t-why').innerHTML =
   '<div class="card why">'+
   '<span class="pill">Why this exists</span>'+
-  '<p>Every other number in this system is an <b>estimate</b>. Hermes counts what it can see and prices it at list rates. Nobody had ever asked the provider what the <b>real</b> bill was — and that is how a day that looked like a dollar-forty was actually $2.89.</p>'+
-  '<p>So this page is built the other way round. <b>The provider is the headline; everything else is the explanation.</b></p>'+
-  '<p><b>1. The limit is the urgent number.</b> There are two ceilings — the credit balance and the cap on your key — and the lower one wins. Hitting the key cap stops every job, including the unattended ones at 5:45am.</p>'+
-  '<p><b>2. A day is measured by subtraction.</b> Instead of guessing a daily cost from records that attribute a thread\'s whole lifetime to the day it started, each run saves the provider\'s real total. Today minus yesterday is the truth.</p>'+
-  '<p><b>3. Categories come from what Hermes recorded.</b> Activity (the work itself, self-improvement, cache warming) and area (scheduled jobs vs each chat topic). What cannot be seen here — a second agent\'s own database — shows up honestly as the gap, never as a guess.</p>'+
-  '<p><b>What the split already shows:</b> roughly three-quarters is the work itself, and about a fifth is <b>self-improvement</b> — the loop that reviews a conversation and writes a skill. That fifth is not waste; it is the system getting better at your job. It is simply worth seeing.</p>'+
+  '<p>Every other number in this system is an <b>estimate</b>. Hermes counts what it can see and prices it at list rates. Nobody had asked the provider what the <b>real</b> bill was — which is how a day that looked like a dollar-forty was actually $2.89.</p>'+
+  '<p>So this page works the other way round. <b>The provider is the headline; everything else is the explanation.</b></p>'+
+  '<p><b>1. One key, one number.</b> Every profile that bills the same key is added up and tied back to the provider\'s total. What cannot be attributed is shown as a gap — never as a guess.</p>'+
+  '<p><b>2. A day is measured by subtraction.</b> Rather than attribute a thread\'s whole lifetime to the day it started, each run saves the provider\'s real total. Today minus yesterday is the truth.</p>'+
+  '<p><b>3. Threads are ranked, because that is the real question.</b> Not “how much did I spend” but “which conversation or job spent it, and why”.</p>'+
+  '<p><b>What the split shows:</b> roughly three-quarters is the work itself, about a fifth is <b>self-improvement</b> — the loop that reviews a conversation and writes a skill — and the rest is cache warming and bookkeeping. The self-improvement fifth is not waste; it is the system getting better at your job.</p>'+
+  '<p><b>The cache insight:</b> cached reads cost <b>1/65th</b> of fresh input. A warm conversation is cheap per turn; a scheduled job restarts cold every run, so it pays full price to re-read its own instructions. That is why the honest home for a free model is the scheduled job, not the chat.</p>'+
   '<p style="margin-bottom:0"><b>The standing rule:</b> a local estimate is not the bill. Reconcile against the provider, and when the two disagree, suspect the measurement first.</p>'+
   '</div>';
 })();
 
-/* ---------- tabs ---------- */
+/* tabs */
 document.querySelectorAll('nav button').forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
