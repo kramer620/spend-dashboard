@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Spend</title>
+<style>
+  :root{
+    --bg:#0b0f14; --card:#141a22; --card2:#1a222c; --line:#232e3a;
+    --ink:#e8eef6; --dim:#8fa3b8; --dim2:#5f7288;
+    --good:#3ddc97; --warn:#ffb84d; --bad:#ff5c72; --acc:#5ba7ff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:0 0 calc(74px + env(safe-area-inset-bottom));
+    max-width:520px; margin:0 auto;
+  }
+  header{padding:20px 18px 10px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:var(--dim)}
+  .banner{
+    margin:12px 18px 0; padding:13px 14px; border-radius:14px;
+    background:linear-gradient(135deg,rgba(255,92,114,.18),rgba(255,92,114,.06));
+    border:1px solid rgba(255,92,114,.42); font-size:13.5px;
+  }
+  .banner b{color:#ffd7dd}
+  .banner.good{background:linear-gradient(135deg,rgba(61,220,151,.16),rgba(61,220,151,.05));border-color:rgba(61,220,151,.4)}
+  main{padding:14px 18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .card h2{font-size:13px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+  .big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .big small{font-size:15px;font-weight:600;color:var(--dim);margin-left:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{background:var(--card2);border-radius:12px;padding:11px 12px}
+  .tile .l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  .tile .v{font-size:19px;font-weight:650;margin-top:3px;letter-spacing:-.01em}
+  .tile .s{font-size:11px;color:var(--dim);margin-top:1px}
+  .track{height:9px;border-radius:6px;background:#0b1017;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  .fill{height:100%;border-radius:6px}
+  .row{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .nm{flex:1;min-width:0;font-size:13.5px}
+  .row .nm i{display:block;font-style:normal;font-size:11px;color:var(--dim2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .amt{font-variant-numeric:tabular-nums;font-weight:650;font-size:13.5px}
+  .bar{height:7px;background:#0b1017;border-radius:4px;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .note{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.5}
+  .why p{font-size:13.5px;color:#c8d6e5;margin:0 0 11px}
+  .why b{color:#fff}
+  .pill{display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:#1d2632;color:var(--dim);margin-bottom:8px}
+  nav{
+    position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;
+    display:flex;background:rgba(13,18,24,.96);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+  }
+  nav button{flex:1;background:0;border:0;color:var(--dim2);font:inherit;font-size:10.5px;
+    padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  nav button.on{color:var(--acc)}
+  nav .ic{font-size:17px;line-height:1}
+  section{display:none}
+  section.on{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Hermes · live</div>
+  <h1>AI Spend</h1>
+  <div class="sub" id="built"></div>
+</header>
+
+<div id="banner"></div>
+
+<main>
+  <section id="t-runway" class="on"></section>
+  <section id="t-where"></section>
+  <section id="t-sessions"></section>
+  <section id="t-trends"></section>
+  <section id="t-why"></section>
+</main>
+
+<nav>
+  <button data-t="runway" class="on"><span class="ic">⛽</span>Runway</button>
+  <button data-t="where"><span class="ic">🍩</span>Where</button>
+  <button data-t="sessions"><span class="ic">☰</span>Items</button>
+  <button data-t="trends"><span class="ic">📈</span>Trend</button>
+  <button data-t="why"><span class="ic">💡</span>Why</button>
+</nav>
+
+<script id="data" type="application/json">{"built": "2026-12-24T11:12:09", "headline": {"total_credits": 30, "total_usage": 19.886253227, "credits_left": 10.1137, "key_limit": null, "key_spend": null, "key_remaining": null, "usage_daily": 0.6947, "usage_weekly": 7.7652, "usage_monthly": 19.8863, "rate": 1.1093, "avg_day": null, "runway_credits": 9.1, "runway_key": null}, "series": [{"date": "2026-12-24", "total": 19.886253227, "day": null}], "logdays": {"2026-12-23": 1.4135, "2026-12-24": 0.3606}, "by_kind": {"Conversation \u2014 the work itself": 12.471405484904002, "Self-improvement \u2014 skill writing": 3.391073043904, "Cache warming": 0.7193652342639998, "Approvals": 0.030106695599999997, "Compression": 0.015976288, "Titles": 0.0021546247319999996, "Suggestions": 0.0005482460000000001}, "by_area": {"Chat \u2014 other": 7.925974872376001, "Chat \u2014 General": 3.1482149938399986, "Chat \u2014 Projects": 2.8352781771999993, "Chat \u2014 Guild agent": 0.9018759239999997, "Scheduled job": 0.856377696872, "Chat \u2014 Research": 0.7089776826160005, "Chat \u2014 Coaching": 0.19591595079999993, "Chat \u2014 Vault": 0.05801431970000001}, "by_model": {"deepseek/deepseek-v4.1-flash": 16.63062961740399, "nous/welcome": 0}, "rows": [{"session": "closed - General", "area": "Chat \u2014 General", "kind": "Conversation \u2014 the work itself", "cost": 2.1743, "calls": 727, "cache_read": 152682434}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Conversation \u2014 the work itself", "cost": 1.905, "calls": 638, "cache_read": 108817408}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 1.6432, "calls": 467, "cache_read": 94899968}, {"session": "closed - General", "area": "Chat \u2014 General", "kind": "Self-improvement \u2014 skill writing", "cost": 0.7765, "calls": 192, "cache_read": 46867917}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Self-improvement \u2014 skill writing", "cost": 0.6499, "calls": 172, "cache_read": 38338304}, {"session": "closed - Will's Christmas party", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.6038, "calls": 152, "cache_read": 25608960}, {"session": "Whitestreet guild secretary agent", "area": "Chat \u2014 Guild agent", "kind": "Conversation \u2014 the work itself", "cost": 0.5853, "calls": 175, "cache_read": 26944533}, {"session": "Research", "area": "Chat \u2014 Research", "kind": "Conversation \u2014 the work itself", "cost": 0.5456, "calls": 202, "cache_read": 35199488}, {"session": "Saturdays in the Fall", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.4895, "calls": 198, "cache_read": 28755200}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.4298, "calls": 92, "cache_read": 23633280}, {"session": "Whitestreet guild secretary agent", "area": "Chat \u2014 Guild agent", "kind": "Self-improvement \u2014 skill writing", "cost": 0.293, "calls": 69, "cache_read": 13324498}, {"session": "ESPN fantasy hockey manager", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2869, "calls": 255, "cache_read": 37856000}, {"session": "closed - Projects", "area": "Chat \u2014 Projects", "kind": "Cache warming", "cost": 0.279, "calls": 39, "cache_read": 6417920}, {"session": "closed - Brain dump triage", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2436, "calls": 87, "cache_read": 9518720}, {"session": "closed - GF broccoli cheddar soup", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2127, "calls": 63, "cache_read": 7529472}, {"session": "Audit 6 project notes frontmatter", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.2059, "calls": 103, "cache_read": 14997782}, {"session": "closed - Victoria 5 ID dispatcher", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1677, "calls": 56, "cache_read": 5691136}, {"session": "Coaching - Chase", "area": "Chat \u2014 Coaching", "kind": "Conversation \u2014 the work itself", "cost": 0.1613, "calls": 60, "cache_read": 5806464}, {"session": "Research", "area": "Chat \u2014 Research", "kind": "Self-improvement \u2014 skill writing", "cost": 0.1448, "calls": 43, "cache_read": 9109632}, {"session": "closed - Will's Christmas party", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.139, "calls": 25, "cache_read": 5521408}, {"session": "Chase - Christmas Day invite", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1361, "calls": 53, "cache_read": 7097216}, {"session": "closed - Apple Watch Ultra mic", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1296, "calls": 106, "cache_read": 11517952}, {"session": "Discover assistant capabilities", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1247, "calls": 58, "cache_read": 4124352}, {"session": "Saturdays in the Fall", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.1246, "calls": 32, "cache_read": 5955328}, {"session": "closed - Ting eSIM / Dylan's phone", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1211, "calls": 82, "cache_read": 12143888}, {"session": "Automate financial management", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1154, "calls": 40, "cache_read": 4627840}, {"session": "closed - Laptop docking station", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1143, "calls": 79, "cache_read": 12557568}, {"session": "closed - Used Peloton shoes", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1103, "calls": 54, "cache_read": 6092800}, {"session": "iPhone 16 Pro accessories", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.1001, "calls": 67, "cache_read": 6404224}, {"session": "How voice feature works", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0926, "calls": 83, "cache_read": 6675072}, {"session": "Work - Copilot workflow", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0864, "calls": 48, "cache_read": 3076304}, {"session": "Christmas and Gifts 2026", "area": "Chat \u2014 other", "kind": "Cache warming", "cost": 0.0844, "calls": 31, "cache_read": 6763008}, {"session": "closed - General", "area": "Chat \u2014 General", "kind": "Cache warming", "cost": 0.0822, "calls": 29, "cache_read": 6171648}, {"session": "Walnut Creek 2027 Summer Pass", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0814, "calls": 78, "cache_read": 8487424}, {"session": "Extract AI use case framework from video", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0807, "calls": 48, "cache_read": 3714048}, {"session": "closed - FamZoo renewal", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0792, "calls": 44, "cache_read": 5506560}, {"session": "Plan general Tso's chicken and dinner recipes", "area": "Chat \u2014 General", "kind": "Conversation \u2014 the work itself", "cost": 0.0768, "calls": 36, "cache_read": 3893504}, {"session": "Walnut Creek 2027 Summer Pass", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.0697, "calls": 25, "cache_read": 3254268}, {"session": "Discover assistant capabilities", "area": "Chat \u2014 other", "kind": "Self-improvement \u2014 skill writing", "cost": 0.0658, "calls": 22, "cache_read": 2455616}, {"session": "Hot tub filter restock", "area": "Chat \u2014 other", "kind": "Conversation \u2014 the work itself", "cost": 0.0629, "calls": 46, "cache_read": 3287808}], "hermes_total": 16.6306, "gap": 3.2556}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const H = D.headline;
+const $ = (s)=>document.querySelector(s);
+const money = (n,dp)=> (n===null||n===undefined) ? '—' : '$'+Number(n).toFixed(dp===undefined?2:dp);
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('#built').textContent = 'Built ' + D.built.replace('T',' ').slice(0,16);
+
+/* ---------- warning banner: the limit is the urgent thing ---------- */
+(function(){
+  const kr = H.key_remaining, lim = H.key_limit, cl = H.credits_left, rw = H.runway_credits, rate = H.rate;
+  let cls='', msg='';
+  if (kr !== null && kr !== undefined && kr <= 2) {
+    msg = '<b>Key limit nearly spent.</b> '+money(kr,2)+' left on the '+money(lim,0)+' cap. Model calls stop at zero — raise it at openrouter.ai → Settings → Keys.';
+  } else if (rw !== null && rw !== undefined && rw < 14) {
+    cls = rw < 7 ? '' : 'good';
+    msg = '<b>Runway: about '+rw+' days.</b> '+money(cl)+' of credit left, burning about '+money(rate,2)+'/day. Top up at openrouter.ai → Credits.';
+  } else if (rw !== null && rw !== undefined) {
+    cls = 'good';
+    msg = '<b>Healthy.</b> About '+rw+' days of runway — '+money(cl)+' of credit at about '+money(rate,2)+'/day.';
+  } else {
+    cls = 'good';
+    msg = '<b>'+money(cl)+' of credit left.</b> Burn rate needs another day of data before runway can be projected.';
+  }
+  $('#banner').innerHTML = '<div class="banner '+cls+'">'+msg+'</div>';
+})();
+
+/* ---------- Runway ---------- */
+(function(){
+  const cl=H.credits_left, rw=H.runway_credits, rate=H.rate, kr=H.key_remaining, lim=H.key_limit;
+  const pct = (H.total_credits && cl!==null) ? Math.max(0,Math.min(100,(1-cl/H.total_credits)*100)) : 0;
+  const col = (rw===null||rw===undefined) ? 'var(--acc)' : rw<7 ? 'var(--bad)' : rw<14 ? 'var(--warn)' : 'var(--good)';
+  let h='';
+  h+='<div class="card">';
+  h+='<h2>Runway at the current burn</h2>';
+  h+='<div class="big" style="color:'+col+'">'+((rw!==null&&rw!==undefined)?rw+'<small>days</small>':'—')+'</div>';
+  h+='<div class="track"><div class="fill" style="width:'+pct.toFixed(1)+'%;background:'+col+'"></div></div>';
+  h+='<div class="note">'+money(cl)+' of credit left, out of '+money(H.total_credits,0)+' bought. Burning about '+money(rate,2)+'/day. The bar is the share of credit already consumed. Top up at openrouter.ai → Credits.</div>';
+  h+='</div>';
+
+  h+='<div class="card"><h2>Measured by the provider</h2><div class="grid">';
+  h+='<div class="tile"><div class="l">Today</div><div class="v">'+money(H.usage_daily)+'</div><div class="s">actual, not estimated</div></div>';
+  h+='<div class="tile"><div class="l">This week</div><div class="v">'+money(H.usage_weekly)+'</div><div class="s">'+(rate?money(rate,2)+' per day avg':'')+'</div></div>';
+  h+='<div class="tile"><div class="l">All time</div><div class="v">'+money(H.usage_monthly)+'</div><div class="s">since the account opened</div></div>';
+  h+='<div class="tile"><div class="l">Credits left</div><div class="v">'+money(cl)+'</div><div class="s">of '+money(H.total_credits,0)+' bought</div></div>';
+  h+='</div>';
+  h+= (kr!==null&&kr!==undefined)
+    ? '<div class="note">A spending cap is set on this key: '+money(kr,2)+' left of '+money(lim,0)+'. Two ceilings — the cap and the credit balance — and the lower one wins.</div>'
+    : '<div class="note">No spending cap is set on this key, so the <b>credit balance is the only limit</b>. Nothing stops the jobs at a hidden threshold.</div>';
+  h+='</div>';
+  $('#t-runway').innerHTML=h;
+})();
+
+/* ---------- Where ---------- */
+function bars(obj, total, colours){
+  const ks=Object.keys(obj); if(!ks.length) return '<div class="note">No data yet.</div>';
+  let h=''; const mx=Math.max.apply(null,ks.map(k=>obj[k]));
+  ks.forEach((k,i)=>{
+    const v=obj[k], w=mx?(v/mx*100):0, p=total?(v/total*100):0;
+    h+='<div class="row"><div class="nm">'+esc(k)+'<i>'+p.toFixed(1)+'% of the bill</i>'+
+       '<div class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+colours[i%colours.length]+'"></i></div></div>'+
+       '<div class="amt">'+money(v,4)+'</div></div>';
+  });
+  return h;
+}
+(function(){
+  const c=['#5ba7ff','#ffb84d','#3ddc97','#c58cff','#ff8a5c','#66d9d9'];
+  let h='';
+  h+='<div class="card"><h2>By activity</h2>'+bars(D.by_kind, D.hermes_total, c)+'</div>';
+  h+='<div class="card"><h2>By area</h2>'+bars(D.by_area, D.hermes_total, c)+'</div>';
+  h+='<div class="card"><h2>By model</h2>'+bars(D.by_model, D.hermes_total, c)+'</div>';
+  h+='<div class="card"><h2>Reconciliation</h2>'+
+     '<div class="grid">'+
+     '<div class="tile"><div class="l">Provider says</div><div class="v">'+money(H.total_usage)+'</div><div class="s">authoritative</div></div>'+
+     '<div class="tile"><div class="l">Hermes logged</div><div class="v">'+money(D.hermes_total,2)+'</div><div class="s">categorised below</div></div>'+
+     '</div><div class="note">Difference <b>'+money(D.gap,2)+'</b> — spend that happens outside this profile: the second agent\'s own database, and calls never recorded here. The provider is always right; everything else is an estimate.</div></div>';
+  $('#t-where').innerHTML=h;
+})();
+
+/* ---------- Sessions ---------- */
+(function(){
+  let h='<div class="card"><h2>Where it went — top items</h2>';
+  D.rows.slice(0,25).forEach(r=>{
+    h+='<div class="row"><div class="nm">'+esc(r.area)+'<i>'+esc(r.kind)+' · '+r.calls+' calls · '+(r.cache_read/1e6).toFixed(0)+'M cached</i></div>'+
+       '<div class="amt">'+money(r.cost,4)+'</div></div>';
+  });
+  h+='</div>';
+  $('#t-sessions').innerHTML=h;
+})();
+
+/* ---------- Trends ---------- */
+(function(){
+  let h='';
+  // (a) real daily deltas from snapshots
+  const pts=D.series.filter(s=>s.day!==null&&s.day!==undefined);
+  h+='<div class="card"><h2>Daily spend — measured</h2>';
+  if(pts.length<2){
+    h+='<div class="note">Building. A day is only measurable by comparing the provider\'s real total against yesterday\'s saved snapshot, so the first honest daily point arrives tomorrow. This series never guesses.</div>';
+  } else {
+    const w=460,ht=110,mx=Math.max.apply(null,pts.map(p=>p.day));
+    let pl='',cir='';
+    pts.forEach((p,i)=>{
+      const x=pts.length>1?(i/(pts.length-1))*w:0, y=ht-(p.day/mx)*(ht-14)-7;
+      pl+=(i?' ':'')+x.toFixed(1)+','+y.toFixed(1);
+      cir+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="#5ba7ff"/>';
+    });
+    h+='<svg viewBox="0 0 '+w+' '+(ht+18)+'"><polyline points="'+pl+'" fill="none" stroke="#5ba7ff" stroke-width="2.5" stroke-linejoin="round"/>'+cir+'</svg>';
+    h+='<div class="note">Peak '+money(mx,3)+'/day · '+pts.length+' days measured</div>';
+  }
+  h+='</div>';
+
+  // (b) recent days from the log window
+  const lk=Object.keys(D.logdays||{});
+  h+='<div class="card"><h2>Recent days — log window</h2>';
+  if(!lk.length){ h+='<div class="note">No log window available.</div>'; }
+  else {
+    const mx=Math.max.apply(null,lk.map(k=>D.logdays[k]));
+    lk.forEach(k=>{
+      const v=D.logdays[k],w=mx?(v/mx*100):0;
+      h+='<div class="row"><div class="nm">'+k+'<div class="bar"><i style="width:'+w.toFixed(1)+'%;background:#ffb84d"></i></div></div>'+
+         '<div class="amt">'+money(v,3)+'</div></div>';
+    });
+    h+='<div class="note">Approximate. The log rotates, so older days fall off, and this counts main-loop calls only — auxiliary work is missing, which is why it reads lower than the real bill.</div>';
+  }
+  h+='</div>';
+  $('#t-trends').innerHTML=h;
+})();
+
+/* ---------- Why ---------- */
+(function(){
+  $('#t-why').innerHTML =
+  '<div class="card why">'+
+  '<span class="pill">Why this exists</span>'+
+  '<p>Every other number in this system is an <b>estimate</b>. Hermes counts what it can see and prices it at list rates. Nobody had ever asked the provider what the <b>real</b> bill was — and that is how a day that looked like a dollar-forty was actually $2.89.</p>'+
+  '<p>So this page is built the other way round. <b>The provider is the headline; everything else is the explanation.</b></p>'+
+  '<p><b>1. The limit is the urgent number.</b> There are two ceilings — the credit balance and the cap on your key — and the lower one wins. Hitting the key cap stops every job, including the unattended ones at 5:45am.</p>'+
+  '<p><b>2. A day is measured by subtraction.</b> Instead of guessing a daily cost from records that attribute a thread\'s whole lifetime to the day it started, each run saves the provider\'s real total. Today minus yesterday is the truth.</p>'+
+  '<p><b>3. Categories come from what Hermes recorded.</b> Activity (the work itself, self-improvement, cache warming) and area (scheduled jobs vs each chat topic). What cannot be seen here — a second agent\'s own database — shows up honestly as the gap, never as a guess.</p>'+
+  '<p><b>What the split already shows:</b> roughly three-quarters is the work itself, and about a fifth is <b>self-improvement</b> — the loop that reviews a conversation and writes a skill. That fifth is not waste; it is the system getting better at your job. It is simply worth seeing.</p>'+
+  '<p style="margin-bottom:0"><b>The standing rule:</b> a local estimate is not the bill. Reconcile against the provider, and when the two disagree, suspect the measurement first.</p>'+
+  '</div>';
+})();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('t-'+b.dataset.t).classList.add('on');
+    window.scrollTo(0,0);
+  };
+});
+</script>
+</body>
+</html>
